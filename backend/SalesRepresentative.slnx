@@ -1,4 +1,4 @@
-﻿<Solution>
+<Solution>
   <Folder Name="/src/">
     <Project Path="src/SalesRepresentative.Application/SalesRepresentative.Application.csproj" />
     <Project Path="src/SalesRepresentative.Domain/SalesRepresentative.Domain.csproj" />
@@ -6,6 +6,12 @@
   </Folder>
   <Folder Name="/src/Presentation/">
     <Project Path="src/Presentation/SalesRepresentative.Api/SalesRepresentative.Api.csproj" />
+    <Project Path="src/Presentation/SalesRepresentative.Cards.Api/SalesRepresentative.Cards.Api.csproj" />
+    <Project Path="src/Presentation/SalesRepresentative.Eligibility.Api/SalesRepresentative.Eligibility.Api.csproj" />
+    <Project Path="src/Presentation/SalesRepresentative.Enrollment.Api/SalesRepresentative.Enrollment.Api.csproj" />
+    <Project Path="src/Presentation/SalesRepresentative.Balance.Api/SalesRepresentative.Balance.Api.csproj" />
+    <Project Path="src/Presentation/SalesRepresentative.Logistics.Api/SalesRepresentative.Logistics.Api.csproj" />
+    <Project Path="src/Presentation/SalesRepresentative.Reissues.Api/SalesRepresentative.Reissues.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SalesRepresentative.UnitTests/SalesRepresentative.UnitTests.csproj" />

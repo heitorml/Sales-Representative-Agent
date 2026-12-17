@@ -3,6 +3,9 @@
 ################################################################################
 
 /.vs
+/.env
+/frontend/node_modules/
+/frontend/dist/
 /backend/src/ChatSystem.Api/appsettings.Development.json
 /backend/src/ChatSystem.Api/appsettings.json
 /backend/.vs
@@ -22,3 +25,15 @@
 /backend/src/Presentation/SalesRepresentative.Api/SalesRepresentative.Api.csproj.user
 /backend/tests/SalesRepresentative.UnitTests/bin/Debug/net11.0
 /backend/tests/SalesRepresentative.UnitTests/obj
+/backend/src/Presentation/SalesRepresentative.Balance.Api/bin/Debug/net11.0
+/backend/src/Presentation/SalesRepresentative.Balance.Api/obj
+/backend/src/Presentation/SalesRepresentative.Cards.Api/bin/Debug/net11.0
+/backend/src/Presentation/SalesRepresentative.Cards.Api/obj
+/backend/src/Presentation/SalesRepresentative.Eligibility.Api/bin/Debug/net11.0
+/backend/src/Presentation/SalesRepresentative.Eligibility.Api/obj
+/backend/src/Presentation/SalesRepresentative.Enrollment.Api/bin/Debug/net11.0
+/backend/src/Presentation/SalesRepresentative.Enrollment.Api/obj
+/backend/src/Presentation/SalesRepresentative.Logistics.Api/bin/Debug/net11.0
+/backend/src/Presentation/SalesRepresentative.Logistics.Api/obj
+/backend/src/Presentation/SalesRepresentative.Reissues.Api/bin/Debug/net11.0
+/backend/src/Presentation/SalesRepresentative.Reissues.Api/obj

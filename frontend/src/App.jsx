@@ -6,7 +6,8 @@ import MessageBubble from './components/MessageBubble';
 import TicketEdenredLogo from './components/TicketEdenredLogo';
 import LoginPage from './pages/LoginPage';
 
-const API_URL = 'http://localhost:5251/api/messages';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5251/api';
+const API_URL = `${API_BASE_URL}/messages`;
 const USER_ID = 'fd5b4686-5547-4272-80f7-4360f8d67dcb';
 
 const WELCOME_MESSAGES = {

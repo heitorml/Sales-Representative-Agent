@@ -4,7 +4,8 @@ import { Mail, Lock, ChevronRight, ArrowLeft, RefreshCw, CheckCircle2 } from 'lu
 import axios from 'axios';
 import TicketEdenredLogo from '../components/TicketEdenredLogo';
 
-const API_AUTH_URL = 'http://localhost:5251/api/auth';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5251/api';
+const API_AUTH_URL = `${API_BASE_URL}/auth`;
 
 const LoginPage = ({ onLoginSuccess }) => {
     const [view, setView] = useState('login'); // login, forgot, verify, reset, success

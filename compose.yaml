@@ -1,0 +1,156 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sales}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sales-local-password}
+      POSTGRES_DB: postgres
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./backend/init-databases.sql:/docker-entrypoint-initdb.d/01-init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        PROJECT_PATH: src/Presentation/SalesRepresentative.Api/SalesRepresentative.Api.csproj
+        APP_DLL: SalesRepresentative.Api.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      AzureOpenAI__Endpoint: ${AZURE_OPENAI_ENDPOINT:-https://example.openai.azure.com/}
+      AzureOpenAI__ApiKey: ${AZURE_OPENAI_API_KEY:-local-development-placeholder}
+      JwtSettings__SecretKey: ${JWT_SECRET_KEY:-MinhaChaveSuperSecretaDePeloMenos32Caracteres!}
+    ports:
+      - "5251:8080"
+
+  cards-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        PROJECT_PATH: src/Presentation/SalesRepresentative.Cards.Api/SalesRepresentative.Cards.Api.csproj
+        APP_DLL: SalesRepresentative.Cards.Api.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__CardsDb: Host=postgres;Port=5432;Database=sales_cards;Username=${POSTGRES_USER:-sales};Password=${POSTGRES_PASSWORD:-sales-local-password}
+    ports:
+      - "5261:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  eligibility-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        PROJECT_PATH: src/Presentation/SalesRepresentative.Eligibility.Api/SalesRepresentative.Eligibility.Api.csproj
+        APP_DLL: SalesRepresentative.Eligibility.Api.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__EligibilityDb: Host=postgres;Port=5432;Database=sales_eligibility;Username=${POSTGRES_USER:-sales};Password=${POSTGRES_PASSWORD:-sales-local-password}
+      EligibilityService__User: ${ELIGIBILITY_USER:-local-eligibility}
+      EligibilityService__Password: ${ELIGIBILITY_PASSWORD:-local-eligibility-password}
+    ports:
+      - "5262:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  enrollment-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        PROJECT_PATH: src/Presentation/SalesRepresentative.Enrollment.Api/SalesRepresentative.Enrollment.Api.csproj
+        APP_DLL: SalesRepresentative.Enrollment.Api.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__EnrollmentDb: Host=postgres;Port=5432;Database=sales_enrollment;Username=${POSTGRES_USER:-sales};Password=${POSTGRES_PASSWORD:-sales-local-password}
+      EnrollmentService__User: ${ENROLLMENT_USER:-local-enrollment}
+      EnrollmentService__Password: ${ENROLLMENT_PASSWORD:-local-enrollment-password}
+    ports:
+      - "5263:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  balance-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        PROJECT_PATH: src/Presentation/SalesRepresentative.Balance.Api/SalesRepresentative.Balance.Api.csproj
+        APP_DLL: SalesRepresentative.Balance.Api.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__BalanceDb: Host=postgres;Port=5432;Database=sales_balance;Username=${POSTGRES_USER:-sales};Password=${POSTGRES_PASSWORD:-sales-local-password}
+      SaldoService__Token: ${BALANCE_TOKEN:-local-balance-token}
+    ports:
+      - "5264:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  logistics-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        PROJECT_PATH: src/Presentation/SalesRepresentative.Logistics.Api/SalesRepresentative.Logistics.Api.csproj
+        APP_DLL: SalesRepresentative.Logistics.Api.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__LogisticsDb: Host=postgres;Port=5432;Database=sales_logistics;Username=${POSTGRES_USER:-sales};Password=${POSTGRES_PASSWORD:-sales-local-password}
+    ports:
+      - "5265:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  reissues-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        PROJECT_PATH: src/Presentation/SalesRepresentative.Reissues.Api/SalesRepresentative.Reissues.Api.csproj
+        APP_DLL: SalesRepresentative.Reissues.Api.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__ReissuesDb: Host=postgres;Port=5432;Database=sales_reissues;Username=${POSTGRES_USER:-sales};Password=${POSTGRES_PASSWORD:-sales-local-password}
+      ReemissaoService__Token: ${REISSUES_TOKEN:-local-reissues-token}
+    ports:
+      - "5266:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5251/api
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:

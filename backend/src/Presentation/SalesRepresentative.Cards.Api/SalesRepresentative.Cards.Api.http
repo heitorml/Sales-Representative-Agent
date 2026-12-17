@@ -1,0 +1,6 @@
+@SalesRepresentative.Cards.Api_HostAddress = http://localhost:5237
+
+GET {{SalesRepresentative.Cards.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
