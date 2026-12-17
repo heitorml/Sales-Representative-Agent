@@ -3,8 +3,12 @@ using System.Web;
 
 namespace SalesRepresentative.Infrastructure.InternalServices.LogisticaService.Models
 {
+    /// <summary>Fornece operações de formatação para filtros de entrega.</summary>
     public static class DeliveryFilterRequestExtensions
     {
+        /// <summary>Converte os filtros preenchidos em parâmetros de consulta codificados para URL.</summary>
+        /// <param name="request">Os filtros de entrega a converter.</param>
+        /// <returns>A sequência de parâmetros codificada ou uma string vazia quando não há filtros.</returns>
         public static string ToQueryString(this DeliveryFilterRequest request)
         {
             if (request == null) return string.Empty;

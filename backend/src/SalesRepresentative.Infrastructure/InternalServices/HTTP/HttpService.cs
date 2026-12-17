@@ -3,17 +3,22 @@ using System.Text;
 
 namespace SalesRepresentative.Infrastructure.InternalServices.HTTP
 {
+    /// <summary>Executa solicitações HTTP e converte respostas JSON para os tipos solicitados.</summary>
     public class HttpService : IHttpService
     {
         private readonly HttpClient _httpClient;
         private readonly CookieContainer _cookieContainer;
 
+        /// <summary>Inicializa uma nova instância da classe <see cref="HttpService"/>.</summary>
+        /// <param name="httpService">O cliente usado para enviar solicitações HTTP.</param>
+        /// <param name="handlerFactory">A fábrica usada para obter o manipulador e o contêiner de cookies.</param>
         public HttpService(HttpClient httpService, IHttpMessageHandlerFactory handlerFactory)
         {
             _httpClient = httpService;
             var handler = handlerFactory.CreateHandler() as HttpClientHandler;
             _cookieContainer = handler?.CookieContainer ?? new CookieContainer();
         }
+        /// <inheritdoc/>
         public async Task<T?> GetAsync<T>(string baseUrl, Dictionary<string, string?>? queryParams = null, Dictionary<string, string>? headers = null)
         {
             // Construir a URL com os parâmetros opcionais
@@ -34,8 +39,9 @@ namespace SalesRepresentative.Infrastructure.InternalServices.HTTP
         }
 
 
+        /// <inheritdoc/>
         public async Task<T?> PostAsync<T>(
-            string url, 
+            string url,
             string? data,
             Dictionary<string, string>? headers = null, 
             Dictionary<string, string?>? queryParams = null)
@@ -60,8 +66,9 @@ namespace SalesRepresentative.Infrastructure.InternalServices.HTTP
             return await response.Content.ReadFromJsonAsync<T>();
         }
 
+        /// <inheritdoc/>
         public async Task<HttpResponseMessage> PostAsync(
-            string url, 
+            string url,
             string? data, 
             Dictionary<string, string>? headers = null,
             Dictionary<string, string?>? queryParams = null)

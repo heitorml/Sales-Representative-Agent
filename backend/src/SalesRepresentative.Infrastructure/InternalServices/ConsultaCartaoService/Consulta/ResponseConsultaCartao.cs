@@ -1,5 +1,6 @@
 ﻿namespace SalesRepresentative.Infrastructure.InternalServices.ConsultaCartaoService.Consulta
 {
+    /// <summary>Representa os dados de cartão, contrato e titular retornados pela consulta.</summary>
     public class ResponseConsultaCartao
     {
         public string numeroCnpj { get; set; } = string.Empty;

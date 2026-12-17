@@ -1,5 +1,6 @@
 ﻿namespace SalesRepresentative.Infrastructure.InternalServices.LogisticaService.Models
 {
+    /// <summary>Representa os dados de uma entrega retornada pela plataforma logística.</summary>
     public class DeliveryListResponse
     {
         public int IdEntrega { get; set; }
@@ -46,6 +47,7 @@
         public List<Produtos> Produtos { get; set; } = [];
     }
 
+    /// <summary>Representa um produto associado a uma entrega.</summary>
     public class Produtos
     {
         public string Descricao { get; set; } = string.Empty;
@@ -55,6 +57,7 @@
         public string Contrato { get; set; } = string.Empty;
     }
 
+    /// <summary>Representa um contrato associado aos dados logísticos.</summary>
     public class Contratos
     {
         public string Codigo { get; set; } = string.Empty;

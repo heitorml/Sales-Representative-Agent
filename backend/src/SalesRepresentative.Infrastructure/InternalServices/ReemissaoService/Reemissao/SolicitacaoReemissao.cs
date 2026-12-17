@@ -1,5 +1,6 @@
 ﻿namespace SalesRepresentative.Infrastructure.InternalServices.ReemissaoService.Reemissao
 {
+    /// <summary>Representa os dados necessários para solicitar a reemissão de um cartão.</summary>
     public class SolicitacaoReemissao
     {
         public string? Cpf { get; set; }

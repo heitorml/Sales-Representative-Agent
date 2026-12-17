@@ -7,12 +7,17 @@ using System.Text.Json;
 
 namespace SalesRepresentative.Infrastructure.InternalServices.ConsultaElegibilidade
 {
+    /// <summary>Consulta a elegibilidade de clientes por meio da API interna correspondente.</summary>
     public class EligibilityService : IEligibilityService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<EligibilityService> _logger;
 
+        /// <summary>Inicializa uma nova instância da classe <see cref="EligibilityService"/>.</summary>
+        /// <param name="httpService">O cliente HTTP usado para enviar a consulta.</param>
+        /// <param name="configuration">A configuração do endereço e das credenciais do serviço.</param>
+        /// <param name="logger">O logger usado para registrar a solicitação e a resposta.</param>
         public EligibilityService(
             IHttpService httpService,
             IConfiguration configuration,
@@ -22,6 +27,8 @@ namespace SalesRepresentative.Infrastructure.InternalServices.ConsultaElegibilid
             _configuration = configuration;
             _logger = logger;
         }
+        /// <inheritdoc/>
+        /// <exception cref="InvalidOperationException">O endereço da API de elegibilidade não está configurado.</exception>
         public async Task<HttpResponseMessage> GetEligibilityAsync(EligibilityRequest request)
         {
             var URL_API = _configuration["EligibilityService:FullUrl"]

@@ -6,12 +6,17 @@ using System.Text.Json;
 
 namespace SalesRepresentative.Infrastructure.InternalServices.ReemissaoService
 {
+    /// <summary>Solicita e confirma reemissões usando a API de cartões.</summary>
     public class ReemissaoService : IReemissaoService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<ReemissaoService> _logger;
 
+        /// <summary>Inicializa uma nova instância da classe <see cref="ReemissaoService"/>.</summary>
+        /// <param name="httpService">O cliente HTTP usado para acessar a API de reemissão.</param>
+        /// <param name="configuration">A configuração do endereço e do token da API.</param>
+        /// <param name="logger">O logger usado para registrar as solicitações e confirmações.</param>
         public ReemissaoService(
             IHttpService httpService,
             IConfiguration configuration,
@@ -23,6 +28,8 @@ namespace SalesRepresentative.Infrastructure.InternalServices.ReemissaoService
             _logger = logger;
         }
 
+        /// <inheritdoc/>
+        /// <exception cref="InvalidOperationException">O endereço ou token não está configurado, ou a API retorna uma resposta vazia.</exception>
         public async Task<string> ConfirmarReemissao(string id)
         {
             var URL_API = _configuration["ReemissaoService:FullUrl"] ??      
@@ -45,6 +52,8 @@ namespace SalesRepresentative.Infrastructure.InternalServices.ReemissaoService
                 ?? throw new InvalidOperationException("The reissue confirmation returned an empty response.");
         }
 
+        /// <inheritdoc/>
+        /// <exception cref="InvalidOperationException">A configuração está incompleta, a API retorna vazio ou a resposta não contém um link válido.</exception>
         public async Task<string> SolicitarReemissao(SolicitacaoReemissao solicitacao)
         {
             var URL_API = _configuration["ReemissaoService:FullUrl"] ?? throw new InvalidOperationException("Configuration value 'ReemissaoService' is required."); ;

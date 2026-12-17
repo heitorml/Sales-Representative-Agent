@@ -4,12 +4,17 @@ using SalesRepresentative.Infrastructure.InternalServices.LogisticaService.Model
 
 namespace SalesRepresentative.Infrastructure.InternalServices.LogisticaService
 {
+    /// <summary>Consulta entregas na plataforma logística usando os filtros fornecidos.</summary>
     public class LogisticaService : ILogisticaService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
         private string BaseAddress = "";
 
+        /// <summary>Inicializa uma nova instância da classe <see cref="LogisticaService"/>.</summary>
+        /// <param name="httpService">O cliente HTTP usado para consultar a plataforma logística.</param>
+        /// <param name="configuration">A configuração que fornece o endereço da API logística.</param>
+        /// <exception cref="InvalidOperationException">O endereço da API logística não está configurado.</exception>
         public LogisticaService(IHttpService httpService, IConfiguration configuration)
         {
             _httpService = httpService;
@@ -18,6 +23,9 @@ namespace SalesRepresentative.Infrastructure.InternalServices.LogisticaService
                 ?? throw new InvalidOperationException("Configuration value 'LogisticaService:FullUrl' is required.");
         }
 
+        /// <inheritdoc/>
+        /// <exception cref="ArgumentException">Nenhum filtro válido foi informado.</exception>
+        /// <exception cref="InvalidOperationException">A API retorna uma resposta vazia.</exception>
         public async Task<DeliveryResponse> GetDeliveries(DeliveryFilterRequest filter, CancellationToken cancellationToken = default)
         {
             var queryString = filter.ToQueryString();

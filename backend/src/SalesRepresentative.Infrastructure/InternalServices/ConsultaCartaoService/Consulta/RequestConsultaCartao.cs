@@ -1,5 +1,6 @@
 ﻿namespace SalesRepresentative.Infrastructure.InternalServices.ConsultaCartaoService.Consulta
 {
+    /// <summary>Representa os critérios enviados para consultar um cartão.</summary>
     public class RequestConsultaCartao
     {
         public string cpf { get; set; } = string.Empty;

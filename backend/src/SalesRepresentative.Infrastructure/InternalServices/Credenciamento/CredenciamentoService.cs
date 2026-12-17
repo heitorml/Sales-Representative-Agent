@@ -7,11 +7,16 @@ using System.Text.Json;
 
 namespace SalesRepresentative.Infrastructure.InternalServices.Credenciamento
 {
+    /// <summary>Envia solicitações de habilitação para a API de credenciamento.</summary>
     public class CredenciamentoService : ICredenciamentoService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<CredenciamentoService> _logger;
+        /// <summary>Inicializa uma nova instância da classe <see cref="CredenciamentoService"/>.</summary>
+        /// <param name="httpService">O cliente HTTP usado para enviar a solicitação.</param>
+        /// <param name="configuration">A configuração do endereço e das credenciais do serviço.</param>
+        /// <param name="logger">O logger usado para registrar os dados da operação.</param>
         public CredenciamentoService(
             IHttpService httpService,
             IConfiguration configuration,
@@ -21,6 +26,8 @@ namespace SalesRepresentative.Infrastructure.InternalServices.Credenciamento
             _configuration = configuration;
             _logger = logger;
         }
+        /// <inheritdoc/>
+        /// <exception cref="InvalidOperationException">O endereço da API de credenciamento não está configurado.</exception>
         public async Task<HttpResponseMessage> RequestHabilitacao(RequestHabilitacao request)
         {
             var URL_API = _configuration["EligibilityService:FullUrlCredenciamento"]

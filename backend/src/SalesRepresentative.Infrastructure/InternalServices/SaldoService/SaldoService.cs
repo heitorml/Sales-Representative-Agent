@@ -7,11 +7,16 @@ using System.Text.Json;
 
 namespace SalesRepresentative.Infrastructure.InternalServices.SaldoService.SaldoService
 {
+    /// <summary>Obtém o saldo de um cartão por meio da API de saldos.</summary>
     public class SaldoService : ISaldoService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
         private readonly ILogger<SaldoService> _logger;
+        /// <summary>Inicializa uma nova instância da classe <see cref="SaldoService"/>.</summary>
+        /// <param name="httpService">O cliente HTTP usado para consultar a API.</param>
+        /// <param name="configuration">A configuração do endereço e do token do serviço.</param>
+        /// <param name="logger">O logger usado para registrar a consulta.</param>
         public SaldoService(
             IHttpService httpService,
             IConfiguration configuration,
@@ -23,6 +28,8 @@ namespace SalesRepresentative.Infrastructure.InternalServices.SaldoService.Saldo
         }
 
 
+        /// <inheritdoc/>
+        /// <exception cref="InvalidOperationException">O endereço ou token não está configurado, ou a API retorna uma resposta vazia.</exception>
         [Description("Faz a consulta de saldo do cartão através do número do cartão do cliente.")]
         public async Task<RetornoSaldo> GetSaldo(string cardNumber)
         {

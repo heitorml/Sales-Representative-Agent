@@ -1,5 +1,6 @@
 ﻿namespace SalesRepresentative.Infrastructure.InternalServices.LogisticaService.Models
 {
+    /// <summary>Define os critérios usados para pesquisar entregas na plataforma logística.</summary>
     public class DeliveryFilterRequest
     {
         public string? Hawb { get; set; }
@@ -13,6 +14,7 @@
         public bool OrderByDescending { get; set; } = true;
     }
 
+    /// <summary>Identifica os status possíveis de uma entrega ou coleta.</summary>
     public enum StatusEntrega
     {
         RemessaFechadaCorreios,
