@@ -52,7 +52,7 @@ Configure as credenciais do Azure OpenAI no arquivo `appsettings.json` ou via se
 
 1. Navegue até a pasta da API:
    ```bash
-   cd chat-system/backend/src/ChatSystem.Api
+   cd backend/src/Presentation/ChatSystem.Api
    ```
 
 2. Restaure as dependências:

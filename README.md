@@ -32,10 +32,10 @@ O repositório está dividido em dois componentes principais:
 ## 🚀 Como Iniciar
 
 ### 1. Backend
-Certifique-se de configurar suas credenciais do **Azure OpenAI** no `backend/src/ChatSystem.Api/appsettings.json`.
+Certifique-se de configurar suas credenciais do **Azure OpenAI** no `backend/src/Presentation/ChatSystem.Api/appsettings.json`.
 
 ```bash
-cd chat-system/backend/src/ChatSystem.Api
+cd backend/src/Presentation/ChatSystem.Api
 dotnet run
 ```
 *A API será executada em `http://localhost:5252`.*
