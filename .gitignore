@@ -3,3 +3,7 @@
 ################################################################################
 
 /.vs
+/backend/src/ChatSystem.Api/appsettings.Development.json
+/backend/src/ChatSystem.Api/appsettings.json
+/backend/.vs
+/backend/src/ChatSystem.Api/obj
