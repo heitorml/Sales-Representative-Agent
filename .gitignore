@@ -17,3 +17,6 @@
 /backend/src/SalesRepresentative.Infrastructure/obj
 /backend/src/Presentation/SalesRepresentative.Api/bin/Debug/net11.0
 /backend/src/Presentation/SalesRepresentative.Api/obj
+/backend/SalesRepresentative.UnitTests/bin/Debug/net11.0
+/backend/SalesRepresentative.UnitTests/obj
+/backend/src/Presentation/SalesRepresentative.Api/SalesRepresentative.Api.csproj.user
