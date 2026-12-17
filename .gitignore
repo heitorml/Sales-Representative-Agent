@@ -15,3 +15,5 @@
 /backend/src/SalesRepresentative.Infrastruction/obj
 /backend/src/SalesRepresentative.Infrastructure/bin/Debug/net11.0
 /backend/src/SalesRepresentative.Infrastructure/obj
+/backend/src/Presentation/SalesRepresentative.Api/bin/Debug/net11.0
+/backend/src/Presentation/SalesRepresentative.Api/obj
