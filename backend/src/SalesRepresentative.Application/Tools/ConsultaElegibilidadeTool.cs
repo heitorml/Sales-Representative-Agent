@@ -5,11 +5,15 @@ using System.ComponentModel;
 
 namespace SalesRepresentative.Application.Tools
 {
+    /// <summary>Consulta a elegibilidade de um cliente usando o serviço de elegibilidade.</summary>
     public class ConsultaElegibilidadeTool
     {
         private readonly IEligibilityService _eligibilityService;
         private readonly ILogger<ConsultaElegibilidadeTool> _logger;
 
+        /// <summary>Inicializa uma nova instância da classe <see cref="ConsultaElegibilidadeTool"/>.</summary>
+        /// <param name="eligibilityService">O serviço que consulta a elegibilidade.</param>
+        /// <param name="logger">O logger usado para registrar o início e a conclusão da consulta.</param>
         public ConsultaElegibilidadeTool(
             IEligibilityService eligibilityService,
             ILogger<ConsultaElegibilidadeTool> logger)
@@ -18,6 +22,9 @@ namespace SalesRepresentative.Application.Tools
             _logger = logger;
         }
 
+        /// <summary>Consulta a elegibilidade do cliente e retorna a resposta recebida do serviço.</summary>
+        /// <param name="request">A solicitação que contém o documento do cliente.</param>
+        /// <returns>A resposta HTTP produzida pelo serviço de elegibilidade.</returns>
         [Description("Faz a consulta de elegibilidade através do número do documento do cliente.")]
         public async Task<HttpResponseMessage> ConsultaElegibilidade(EligibilityRequest request)
         {

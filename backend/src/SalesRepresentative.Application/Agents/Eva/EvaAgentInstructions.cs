@@ -1,7 +1,10 @@
 ﻿namespace SalesRepresentative.Application.Agents.Eva
 {
+    /// <summary>Fornece as instruções de comportamento e uso de ferramentas do agente Eva.</summary>
     public static class EvaAgentInstructions
     {
+        /// <summary>Obtém as instruções que orientam o atendimento realizado pelo agente Eva.</summary>
+        /// <returns>O texto de instruções em português, incluindo regras e ferramentas disponíveis.</returns>
         public static string GetInstructions()
         {
             var faq = @"";

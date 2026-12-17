@@ -16,8 +16,14 @@ using System.Net;
 
 namespace SalesRepresentative.Application.Agents.Eva
 {
+    /// <summary>Configura e cria o agente Eva com suas ferramentas de atendimento.</summary>
     public static class EvaAgent
     {
+        /// <summary>Cria o agente Eva com o cliente Azure OpenAI, instruções e ferramentas da aplicação.</summary>
+        /// <param name="azureClientAI">O cliente Azure OpenAI usado para criar o cliente de chat.</param>
+        /// <param name="serviceScopeFactory">A fábrica de escopos recebida pela assinatura do método.</param>
+        /// <param name="configuration">A configuração usada para registrar e inicializar os serviços das ferramentas.</param>
+        /// <returns>O agente configurado com as ferramentas de consulta e atendimento.</returns>
         public static ChatClientAgent AddAgentEva(
             AzureOpenAIClient azureClientAI,
             IServiceScopeFactory serviceScopeFactory,

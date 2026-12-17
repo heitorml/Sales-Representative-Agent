@@ -1,7 +1,10 @@
 ﻿namespace SalesRepresentative.Application.Agents.WhatsappInterpreter
 {
+    /// <summary>Fornece instruções para interpretar mensagens e estruturar respostas de WhatsApp.</summary>
     public static class WhatsappAgentInstructions
     {
+        /// <summary>Obtém as instruções para identificar intenções e extrair dados de mensagens recebidas.</summary>
+        /// <returns>O texto de instruções para interpretação e composição de mensagens.</returns>
         public static string GetInstructions()
         {
             var prompt = @$"Você interpreta mensagens de clientes enviadas via WhatsApp para identificar intenções e extrair informações relevantes.
