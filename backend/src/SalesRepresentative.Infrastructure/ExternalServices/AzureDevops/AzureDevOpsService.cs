@@ -39,7 +39,7 @@ public class AzureDevOpsService : IAzureDevOpsService
         var wikiId = _configuration["AzureDevOps:WikiId"];
         var pat = _configuration["AzureDevOps:PAT"];
 
-        if (string.IsNullOrEmpty(org) || string.IsNullOrEmpty(project) || string.IsNullOrEmpty(wikiId) || string.IsNullOrEmpty(pat))
+        if (Validate(org, project, wikiId, pat))
         {
             _logger.LogWarning("Azure DevOps configuration is incomplete. Skipping Wiki sync.");
             return new List<WikiPage>();
@@ -57,6 +57,11 @@ public class AzureDevOpsService : IAzureDevOpsService
             _logger.LogError(ex, "Error fetching Wiki pages from Azure DevOps.");
             return new List<WikiPage>();
         }
+    }
+
+    private static bool Validate(string? org, string? project, string? wikiId, string? pat)
+    {
+        return string.IsNullOrEmpty(org) || string.IsNullOrEmpty(project) || string.IsNullOrEmpty(wikiId) || string.IsNullOrEmpty(pat);
     }
 
     private async Task<List<WikiPage>> FetchPagesRecursiveAsync(string org, string project, string wikiId, string path)

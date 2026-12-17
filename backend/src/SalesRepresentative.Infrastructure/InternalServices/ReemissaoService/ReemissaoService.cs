@@ -10,7 +10,6 @@ namespace SalesRepresentative.Infrastructure.InternalServices.ReemissaoService
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
-        //private readonly TelemetryClient _telemetry;
         private readonly ILogger<ReemissaoService> _logger;
 
         public ReemissaoService(
@@ -21,17 +20,21 @@ namespace SalesRepresentative.Infrastructure.InternalServices.ReemissaoService
         {
             this._httpService = httpService;
             _configuration = configuration;
-            //_telemetry = telemetry;
             _logger = logger;
         }
 
         public async Task<string> ConfirmarReemissao(string id)
         {
-            var URL_API = _configuration["ReemissaoService:FullUrl"] ?? "https://api.ticket.edenred.com/AssistenteVirtual.API/usuarios/cartoes/reemissoes";
+            var URL_API = _configuration["ReemissaoService:FullUrl"] ??      
+                throw new InvalidOperationException("Configuration value 'ReemissaoService' is required.");
+       
             Dictionary<string, string> headers = new Dictionary<string, string>
             {
-                { "token",  _configuration["ReemissaoService:Token"] ?? "6785ea7b-3c73-4b32-a1f8-93f06834660a" }
+                { "token",  _configuration["ReemissaoService:Token"]
+                    ?? throw new InvalidOperationException("Configuration value 'ReemissaoService:token' is required.")
+                }
             };
+
             URL_API = $"{URL_API}/{id}";
 
             Console.WriteLine($"URL: {URL_API}");
@@ -44,7 +47,7 @@ namespace SalesRepresentative.Infrastructure.InternalServices.ReemissaoService
 
         public async Task<string> SolicitarReemissao(SolicitacaoReemissao solicitacao)
         {
-            var URL_API = _configuration["ReemissaoService:FullUrl"] ?? "https://api.ticket.edenred.com/AssistenteVirtual.API/usuarios/cartoes/reemissoes";
+            var URL_API = _configuration["ReemissaoService:FullUrl"] ?? throw new InvalidOperationException("Configuration value 'ReemissaoService' is required."); ;
 
             var queryParams = new Dictionary<string, string?>
             {
@@ -61,7 +64,7 @@ namespace SalesRepresentative.Infrastructure.InternalServices.ReemissaoService
                 { "product", solicitacao.Produto },
                 { "origin_request", "IA" },
                 { "card_number", solicitacao.NumeroCartao ?? string.Empty },
-                { "token",  _configuration["ReemissaoService:Token"] ?? "6785ea7b-3c73-4b32-a1f8-93f06834660a" }
+                { "token",  _configuration["ReemissaoService:Token"] ?? throw new InvalidOperationException("Configuration value 'ReemissaoService' is required.") } 
             };
 
 

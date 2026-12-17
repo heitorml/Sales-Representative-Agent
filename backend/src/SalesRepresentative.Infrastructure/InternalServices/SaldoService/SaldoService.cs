@@ -11,17 +11,14 @@ namespace SalesRepresentative.Infrastructure.InternalServices.SaldoService.Saldo
     {
         private readonly IHttpService _httpService;
         private readonly IConfiguration _configuration;
-        //private readonly TelemetryClient _telemetry;
         private readonly ILogger<SaldoService> _logger;
         public SaldoService(
             IHttpService httpService,
             IConfiguration configuration,
-            //TelemetryClient telemetry,
             ILogger<SaldoService> logger)
         {
             _httpService = httpService;
             _configuration = configuration;
-            //_telemetry = telemetry;
             _logger = logger;
         }
 
@@ -29,9 +26,9 @@ namespace SalesRepresentative.Infrastructure.InternalServices.SaldoService.Saldo
         [Description("Faz a consulta de saldo do cartão através do número do cartão do cliente.")]
         public async Task<RetornoSaldo> GetSaldo(string cardNumber)
         {
-            //string URL_API = "/AssistenteVirtual.API/usuarios/cartoes/Saldo";
-            string URL_API = _configuration["SaldoService:FullUrl"] ?? "https://api.ticket.edenred.com/AssistenteVirtual.API/usuarios/cartoes/Saldo";
-            string TOKEN = _configuration["SaldoService:Token"] ?? "6785ea7b-3c73-4b32-a1f8-93f06834660a";
+      
+            string URL_API = _configuration["SaldoService:FullUrl"] ?? throw new InvalidOperationException("Configuration value 'SaldoService' is required."); 
+            string TOKEN = _configuration["SaldoService:Token"] ?? throw new InvalidOperationException("Configuration value 'SaldoService' is required."); ;
             Dictionary<string, string> headers = new Dictionary<string, string>
             {
                 { "card_number", cardNumber },
@@ -40,15 +37,6 @@ namespace SalesRepresentative.Infrastructure.InternalServices.SaldoService.Saldo
 
             var retorno = await _httpService.GetAsync<RetornoSaldo>(URL_API, null, headers)
                 ?? throw new InvalidOperationException("The balance service returned an empty response.");
-
-            //_telemetry.TrackEvent("SaldoService",
-            //   new Dictionary<string, string>
-            //   {
-            //       ["Headers"] = JsonSerializer.Serialize(headers),
-            //       ["URL"] = URL_API,
-            //       ["Request"] = cardNumber
-            //   });
-
 
             _logger.LogInformation("SaldoService: {Headers} {URL} {Request}",
                 JsonSerializer.Serialize(headers),
