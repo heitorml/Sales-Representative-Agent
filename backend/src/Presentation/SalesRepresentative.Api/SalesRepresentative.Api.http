@@ -1,0 +1,11 @@
+@SalesRepresentative.Api_HostAddress = http://localhost:5277
+
+GET {{SalesRepresentative.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{SalesRepresentative.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
