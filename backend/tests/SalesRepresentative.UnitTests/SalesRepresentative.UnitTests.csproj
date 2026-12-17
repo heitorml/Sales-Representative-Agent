@@ -16,16 +16,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\SalesRepresentative.Application\SalesRepresentative.Application.csproj" />
-    <ProjectReference Include="..\src\SalesRepresentative.Infrastructure\SalesRepresentative.Infrastructure.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 
   <ItemGroup>
     <Folder Include="Infrastructure\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SalesRepresentative.Application\SalesRepresentative.Application.csproj" />
+    <ProjectReference Include="..\..\src\SalesRepresentative.Infrastructure\SalesRepresentative.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
