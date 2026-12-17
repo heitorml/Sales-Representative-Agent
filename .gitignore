@@ -7,3 +7,11 @@
 /backend/src/ChatSystem.Api/appsettings.json
 /backend/.vs
 /backend/src/ChatSystem.Api/obj
+/.github/skills
+/backend/src/SalesRepresentative.Application/bin/Debug/net11.0
+/backend/src/SalesRepresentative.Application/obj
+/backend/src/SalesRepresentative.Domain/bin/Debug/net11.0
+/backend/src/SalesRepresentative.Domain/obj
+/backend/src/SalesRepresentative.Infrastruction/obj
+/backend/src/SalesRepresentative.Infrastructure/bin/Debug/net11.0
+/backend/src/SalesRepresentative.Infrastructure/obj
