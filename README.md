@@ -31,6 +31,35 @@ O repositório está dividido em dois componentes principais:
 
 ## 🚀 Como Iniciar
 
+### Executar a solução completa com Docker Compose
+
+Pré-requisitos: Docker Desktop (ou Docker Engine) com o plugin `docker compose` habilitado.
+
+1. Copie `.env.example` para `.env` e ajuste as credenciais locais, se necessário.
+2. Para usar recursos de IA, defina `AZURE_OPENAI_ENDPOINT` e `AZURE_OPENAI_API_KEY` no `.env` com valores válidos do Azure OpenAI. Os valores de exemplo permitem iniciar os containers, mas não processam conversas com IA.
+3. Na raiz do repositório, execute:
+
+   ```bash
+   docker compose up --build
+   ```
+
+A interface ficará em `http://localhost:5173`, a API principal em `http://localhost:5251` e o PostgreSQL em `localhost:5432`. O Compose cria bancos separados para Cards, Eligibility, Enrollment, Balance, Logistics e Reissues. As APIs internas ficam disponíveis em:
+
+| Serviço | URL local |
+| --- | --- |
+| Cards | `http://localhost:5261` |
+| Eligibility | `http://localhost:5262` |
+| Enrollment | `http://localhost:5263` |
+| Balance | `http://localhost:5264` |
+| Logistics | `http://localhost:5265` |
+| Reissues | `http://localhost:5266` |
+
+O primeiro build pode levar alguns minutos.
+
+Para encerrar, use `Ctrl+C` e depois `docker compose down`. Os dados do PostgreSQL permanecem no volume `postgres-data`; para apagar os dados locais e recriar os bancos do zero, use `docker compose down -v`.
+
+O login de demonstração existente é `user@ticket.com` / `user123` ou `heitor.loureiro@consulting-for.edenred.com` / `admin123`. As credenciais e tokens das APIs internas usam valores locais de desenvolvimento definidos no Compose e podem ser sobrescritos pelo `.env`. Não exponha esses valores fora do ambiente local.
+
 ### 1. Backend
 Certifique-se de configurar suas credenciais do **Azure OpenAI** no `backend/src/Presentation/ChatSystem.Api/appsettings.json`.
 

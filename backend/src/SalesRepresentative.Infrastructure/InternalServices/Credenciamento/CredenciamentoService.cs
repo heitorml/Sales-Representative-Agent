@@ -33,8 +33,10 @@ namespace SalesRepresentative.Infrastructure.InternalServices.Credenciamento
             var URL_API = _configuration["EligibilityService:FullUrlCredenciamento"]
                 ?? throw new InvalidOperationException("Configuration value 'EligibilityService:FullUrlCredenciamento' is required.");
            
-            var username = _configuration["EligibilityService:User"];
-            var password = _configuration["EligibilityService:Password"];
+            var username = _configuration["EnrollmentService:User"]
+                ?? _configuration["EligibilityService:User"];
+            var password = _configuration["EnrollmentService:Password"]
+                ?? _configuration["EligibilityService:Password"];
             
             var byteArray = Encoding.ASCII.GetBytes($"{username}:{password}");
             

@@ -24,4 +24,4 @@
     <ProjectReference Include="..\..\SalesRepresentative.Application\SalesRepresentative.Application.csproj" />
   </ItemGroup>
 
-</Project>
+  </Project>
