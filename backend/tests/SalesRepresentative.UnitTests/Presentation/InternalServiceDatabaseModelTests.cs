@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using SalesRepresentative.Infrastructure.Persistence.InternalServices;
+using SalesRepresentative.Domain.Entities;
+using SalesRepresentative.Infrastructure.Persistence;
 
 namespace SalesRepresentative.UnitTests.Presentation;
 

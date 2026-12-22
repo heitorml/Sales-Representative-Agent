@@ -1,6 +1,10 @@
 # SalesRepresentative
 
-Solução de atendimento com assistente de IA, composta por uma interface React, uma API principal em ASP.NET Core e APIs independentes para os serviços internos. A API principal integra o Azure OpenAI e publica eventos processados por MassTransit; as APIs internas possuem controllers, autenticação por serviço e bancos PostgreSQL separados.
+## Descrição da solução
+
+SalesRepresentative é uma solução de atendimento digital que auxilia representantes comerciais a consultar informações e conduzir operações relacionadas a cartões, elegibilidade, credenciamento, saldo, logística e reemissão. O usuário interage com um chat web; a API principal autentica as solicitações, coordena o agente de IA e aciona ferramentas e serviços para responder às demandas. O agente utiliza Azure OpenAI para interpretar a linguagem natural e formular respostas, enquanto as integrações de negócio são mantidas separadas da interface.
+
+A solução também disponibiliza APIs independentes para os serviços internos. Cada API possui seus próprios controllers, autenticação quando aplicável e repositório, e persiste os dados em uma base PostgreSQL exclusiva. Essa separação permite configurar, executar e evoluir cada serviço com menor acoplamento, preservando contratos HTTP específicos. A arquitetura está organizada em camadas de domínio, aplicação, infraestrutura e apresentação, com testes unitários para apoiar a evolução do código.
 
 ## Arquitetura
 

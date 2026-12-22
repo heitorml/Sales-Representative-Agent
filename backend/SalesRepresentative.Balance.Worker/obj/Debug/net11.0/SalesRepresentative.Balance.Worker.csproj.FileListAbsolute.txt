@@ -1,0 +1,6 @@
+C:\Users\heito\source\repos\Sales-Representative-Agent\backend\SalesRepresentative.Balance.Worker\obj\Debug\net11.0\SalesRepresentative.Balance.Worker.csproj.AssemblyReference.cache
+C:\Users\heito\source\repos\Sales-Representative-Agent\backend\SalesRepresentative.Balance.Worker\obj\Debug\net11.0\SalesRepresentative.Balance.Worker.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\heito\source\repos\Sales-Representative-Agent\backend\SalesRepresentative.Balance.Worker\obj\Debug\net11.0\SalesRepresentative.Balance.Worker.AssemblyInfoInputs.cache
+C:\Users\heito\source\repos\Sales-Representative-Agent\backend\SalesRepresentative.Balance.Worker\obj\Debug\net11.0\SalesRepresentative.Balance.Worker.AssemblyInfo.cs
+C:\Users\heito\source\repos\Sales-Representative-Agent\backend\SalesRepresentative.Balance.Worker\obj\Debug\net11.0\SalesRepresentative.Balance.Worker.csproj.CoreCompileInputs.cache
+C:\Users\heito\source\repos\Sales-Representative-Agent\backend\SalesRepresentative.Balance.Worker\obj\Debug\net11.0\SalesRepresentative.Balance.Worker.sourcelink.json
