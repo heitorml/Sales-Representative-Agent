@@ -78,3 +78,8 @@
 /backend/src/Presentation/Workers/SalesRepresentative.Balance.Worker/appsettings.Development.json
 /backend/src/Presentation/Workers/SalesRepresentative.Balance.Worker/appsettings.json
 /backend/src/Presentation/Workers/SalesRepresentative.Logistics/obj
+/backend/src/Presentation/Workers/FirstAgent/bin/Debug/net11.0
+/backend/src/Presentation/Workers/FirstAgent/obj
+/backend/src/Presentation/Workers/FirstAgent/Properties
+/backend/src/Presentation/Workers/FirstAgent/secrets.json
+*.user
