@@ -6,6 +6,7 @@
   </Folder>
   <Folder Name="/src/Presentation/">
     <Project Path="src/Presentation/SalesRepresentative.Api/SalesRepresentative.Api.csproj" />
+    <Project Path="src/Presentation/Workers/FirstAgent/AgentLab.csproj" Id="767ea4f1-4a71-42b6-955a-afaa41d685e8" />
   </Folder>
   <Folder Name="/src/Presentation/InternalServices/">
     <Project Path="src/Presentation/InternalServices/SalesRepresentative.Balance.Api/SalesRepresentative.Balance.Api.csproj" />
