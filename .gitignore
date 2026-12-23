@@ -83,3 +83,4 @@
 /backend/src/Presentation/Workers/FirstAgent/Properties
 /backend/src/Presentation/Workers/FirstAgent/secrets.json
 *.user
+/backend/src/Presentation/InternalServices/SalesRepresentative.Balance.Api/bin/Debug/net11.0
