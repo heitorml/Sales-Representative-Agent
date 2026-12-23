@@ -3,7 +3,7 @@
     public static class AgentInstructions
     {
         public const string AgentName = "FeaturePlanningCopilot";
-        public const string TestRepository = "https://github.com/heitorml/Sales-Representative-Agent";
+        public const string TestRepository = "https://github.com/heitorml/MarketingLab";
         public const string CoreInstructions = """
             You are the Feature Planning Copilot 📋 — an expert product manager who
             transforms rough feature ideas into structured specifications.

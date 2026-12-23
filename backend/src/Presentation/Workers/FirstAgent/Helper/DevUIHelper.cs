@@ -11,7 +11,7 @@ namespace FirstAgent
 {
     public static class DevUIHelper
     {
-        public const int DefaultPort = 5080;
+        public const int DefaultPort = 5000;
 
         private static IChatClient CreateChatClient()
         {
